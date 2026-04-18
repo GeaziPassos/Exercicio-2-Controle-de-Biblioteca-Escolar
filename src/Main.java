@@ -1,45 +1,21 @@
-import java.util.ArrayList;
+import controller.BibliotecaController;
+import model.Aluno;
+import model.Livro;
+import service.LivroService;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        ArrayList<Emprestimo> emprestimos = new ArrayList<>();
+        LivroService livroService = new LivroService();
+        BibliotecaController controller = new BibliotecaController();
 
-        Livro livro1 = null;
+        Livro l1 = livroService.cadastrar("Java Básico", "Carlos", 2);
+        Aluno a1 = new Aluno("João");
 
-        if (!"Java Básico".isEmpty() && 3 >= 0) {
-            livro1 = new Livro("Java Básico", "Carlos", 3);
-        }
+        controller.emprestar(a1, l1);
+        controller.consultar();
 
-        Aluno aluno1 = new Aluno("João");
-
-        if (livro1.quantidade > 0) {
-            Emprestimo e1 = new Emprestimo(aluno1, livro1);
-            emprestimos.add(e1);
-            livro1.quantidade--;
-        }
-
-        for (Emprestimo e : emprestimos) {
-            if (!e.devolvido) {
-                e.devolvido = true;
-                e.livro.quantidade++;
-                break;
-            }
-        }
-
-        System.out.println("Livros emprestados:");
-        for (Emprestimo e : emprestimos) {
-            if (!e.devolvido) {
-                System.out.println(e.livro.titulo);
-            }
-        }
-
-        System.out.println("Alunos com livros em aberto:");
-        for (Emprestimo e : emprestimos) {
-            if (!e.devolvido) {
-                System.out.println(e.aluno.nome);
-            }
-        }
+        controller.devolver();
     }
 }
